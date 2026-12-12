@@ -3,12 +3,14 @@ import time
 import random
 
 # 画面サイズ
-W = 160
+W = 200
 H = 120
 CELL = 8  # 1マスの大きさ（8x8）
 
+move_speed = 0.05
+
 # グリッドのマス数
-GRID_W = W // CELL  # 20
+GRID_W = W // CELL  # 25
 GRID_H = H // CELL  # 15
 
 # スネークの初期状態（マス単位で管理）
@@ -25,11 +27,12 @@ game_over = False
 # 移動のスピード調整用
 last_move_time = time.time()
 
+
 def place_food():
     """スネークの体と重ならないランダムな位置にエサを置く"""
     global food
     while True:
-        x = random.randrange(GRID_W)
+        x = random.randrange(20)
         y = random.randrange(GRID_H)
         if (x, y) not in snake:
             food = (x, y)
@@ -52,7 +55,7 @@ def update():
     now = time.time()
 
     # 0.2秒毎に1マス進む
-    if now - last_move_time < 0.2:
+    if now - last_move_time < move_speed:
         return
     
     last_move_time = now
@@ -91,6 +94,8 @@ def draw():
     fx, fy = food
     pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, 8)
 
+    pyxel.rect(180, 0, 20, 10, 8)
+
     # スネークの描画
     for i, (x, y) in enumerate(snake):
         color = 11 if i == 0 else 7  # 頭だけ色を変える
@@ -98,5 +103,5 @@ def draw():
 
 
 # ゲーム開始
-pyxel.init(W, H, title="Snake Sample")
+pyxel.init(W, H, title="Snacke Sample")
 pyxel.run(update, draw)
